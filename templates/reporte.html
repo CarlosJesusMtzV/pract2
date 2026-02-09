@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte Escolar</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .Aprobado { color: green; font-weight: bold; }
+        .Reprobado { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Reporte de Calificaciones (3 Entidades)</h1>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Alumno</th>
+                <th>Materia</th>
+                <th>Calificación</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in lista %}
+            <tr>
+                <td>{{ item.alumno }}</td>
+                <td>{{ item.materia }}</td>
+                <td>{{ item.nota }}</td>
+                <td class="{{ item.estado }}">{{ item.estado }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
